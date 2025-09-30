@@ -9,42 +9,59 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
+        <modID>3468618252</modID>
+
+        <steam.windows>C:/Program Files (x86)/steam/steamapps</steam.windows>
+        <steam.mac>${user.home}/Library/Application Support/Steam/steamapps</steam.mac>
+        <steam.linux>${user.home}/.local/share/Steam/steamapps</steam.linux>
+
+        <SlayTheSpire.version>12-18-2022</SlayTheSpire.version>
+        <ModTheSpire.version>3.30.0</ModTheSpire.version>
+
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <!-- This information will be displayed in ModTheSpire, the modded launcher. -->
+    <name>LexNinja Mod</name>
+    <description>Mod for LexNinja</description>
+
     <dependencies>
         <dependency>
             <groupId>com.evacipated.cardcrawl</groupId>
             <artifactId>modthespire</artifactId>
-            <version>1.0</version>
+            <version>${ModTheSpire.version}</version>
             <scope>system</scope>
-            <systemPath>C:/Users/Wang/.m2/repository/com/evacipated/cardcrawl/ModTheSpire.jar</systemPath>
+            <systemPath>${steam.linux}/workshop/content/646570/1605060445/ModTheSpire.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.evacipated.cardcrawl</groupId>
             <artifactId>baseMod</artifactId>
             <version>1.0</version>
             <scope>system</scope>
-            <systemPath>C:/Users/Wang/.m2/repository/com/evacipated/cardcrawl/BaseMod.jar</systemPath>
+            <systemPath>${steam.linux}/workshop/content/646570/1605833019/BaseMod.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.evacipated.cardcrawl</groupId>
             <artifactId>desktop-1.0</artifactId>
             <version>1.0</version>
             <scope>system</scope>
-            <systemPath>C:/Users/Wang/.m2/repository/com/evacipated/cardcrawl/desktop-1.0.jar</systemPath>
+            <systemPath>${steam.linux}/common/SlayTheSpire/desktop-1.0.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.evacipated.cardcrawl</groupId>
             <artifactId>StSLib</artifactId>
             <version>1.0</version>
             <scope>system</scope>
-            <systemPath>C:/Users/Wang/.m2/repository/com/evacipated/cardcrawl/StSLib.jar</systemPath>
+            <systemPath>${steam.linux}/workshop/content/646570/1609158507/StSLib.jar</systemPath>
         </dependency>
     </dependencies>
+
     <build>
         <finalName>ninja</finalName>
         <plugins>
+            <!-- Compile Plugins -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -53,6 +70,29 @@
                     <source>1.8</source>
                     <target>1.8</target>
                 </configuration>
+            </plugin>
+
+            <!-- auto copy generated jar to Steam workshop mod dir -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-jar-to-steam</id>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                                      todir="${steam.linux}/workshop/content/646570/${modID}"
+                                      overwrite="true"/>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

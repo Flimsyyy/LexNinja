@@ -422,5 +422,10 @@
   "": {
     "NAME":"",
     "DESCRIPTION":""
+  },
+
+  "AngrySoAngry": {
+  "NAME": "怒好怒" ,
+  "DESCRIPTION": "进入愤怒。 NL 保留 。 NL 消耗 。"
   }
 }
